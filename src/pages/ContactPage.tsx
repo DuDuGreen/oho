@@ -22,8 +22,8 @@ export function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left: Direct Details */}
           <div className="lg:col-span-5">
-            <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white">
-              Let&apos;s <span className="chrome-text-lime">talk.</span>
+            <h1 className="font-display text-5xl sm:text-7xl font-normal tracking-[-0.01em] leading-[1.04] text-white">
+              Let&apos;s <span className="chrome-text-lime italic">talk.</span>
             </h1>
             <p className="mt-5 text-sm sm:text-base text-[#AEB7CA] leading-relaxed max-w-md">
               Tell us what you are building, what needs a refresh, or where you want help growing.
@@ -37,7 +37,7 @@ export function ContactPage() {
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="font-display text-base sm:text-xl font-bold text-white hover:text-[#C8FF00] transition-colors break-all"
+                    className="text-base sm:text-xl font-bold text-white hover:text-[#C8FF00] transition-colors break-all"
                   >
                     {CONTACT_EMAIL}
                   </a>

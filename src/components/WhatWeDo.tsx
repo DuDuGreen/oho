@@ -27,9 +27,9 @@ export function WhatWeDo() {
       <div className="mx-auto max-w-6xl">
         {/* Clean Editorial Header */}
         <div className="mb-6">
-          <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+          <h2 className="font-display text-4xl sm:text-6xl font-normal tracking-[-0.01em] leading-[1.06] text-white">
             What we do{' '}
-            <span className="chrome-text">under one roof.</span>
+            <span className="chrome-text italic">under one roof.</span>
           </h2>
         </div>
 
@@ -50,7 +50,7 @@ export function WhatWeDo() {
 
               <span
                 className={`${
-                  item.featured ? 'font-y2k tracking-tight' : 'font-display'
+                  item.featured ? 'font-y2k tracking-tight' : ''
                 } text-xs sm:text-[17px] font-bold leading-snug`}
               >
                 {item.name}

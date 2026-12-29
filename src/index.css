@@ -36,8 +36,13 @@
 }
 
 .font-display {
-  font-family: "Inter", system-ui, sans-serif;
-  font-weight: 800;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+}
+
+.chrome-text.italic,
+.chrome-text-lime.italic {
+  padding-right: 0.03em;
 }
 
 .font-y2k {

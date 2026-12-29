@@ -90,9 +90,9 @@ export function HomeContactSection() {
               'radial-gradient(ellipse 90% 100% at 50% 0%, #5B21B6 0%, #2B0F57 60%, #16092B 100%)',
           }}
         >
-          <h2 className="font-display text-2xl sm:text-[1.85rem] lg:text-[2rem] font-extrabold tracking-tight leading-[1.2] text-white">
+          <h2 className="font-display text-[2.15rem] sm:text-[2.8rem] lg:text-[3.2rem] font-normal tracking-[-0.01em] leading-[1.08] text-white">
             Ready to become our next{' '}
-            <span className="chrome-text-lime whitespace-nowrap">success story?</span>
+            <span className="chrome-text-lime italic whitespace-nowrap">success story?</span>
           </h2>
 
           {status !== 'success' ? (
@@ -151,7 +151,7 @@ export function HomeContactSection() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="lime-bezel-btn rounded-xl px-6 py-3.5 text-sm font-display font-bold tracking-tight whitespace-nowrap inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
+                  className="lime-bezel-btn rounded-xl px-6 py-3.5 text-sm font-bold tracking-tight whitespace-nowrap inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
                 >
                   {status === 'submitting' ? (
                     <>
@@ -205,7 +205,7 @@ export function HomeContactSection() {
                 <span className="h-9 w-9 rounded-full bg-[#C8FF00]/20 border border-[#C8FF00]/60 flex items-center justify-center text-[#C8FF00]">
                   <Check className="h-4 w-4" />
                 </span>
-                <span className="font-display text-lg sm:text-xl font-bold">
+                <span className="font-display text-2xl sm:text-3xl font-normal">
                   Request received, {name}.
                 </span>
               </div>
