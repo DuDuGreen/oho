@@ -11,7 +11,7 @@ void main() {
 }
 `
 
-// Fast half-res TRUE 3D raymarched smin liquid-chrome metaballs
+// Crisp 3D raymarched smin liquid-chrome metaballs
 const METABALL_FRAG_SHADER = `#version 300 es
 precision highp float;
 
@@ -32,13 +32,13 @@ vec3 sampleEnv(vec3 R, float time) {
   vec3 dir = normalize(R);
   vec3 col = mix(vec3(0.012, 0.012, 0.026), vec3(0.042, 0.046, 0.082), smoothstep(-0.4, 0.85, dir.y));
 
-  float band1 = smoothstep(0.66, 0.88, sin(dir.y * 5.2 + dir.x * 2.4 + time * 0.25));
-  float band2 = smoothstep(0.76, 0.95, cos(dir.x * 4.5 - dir.y * 3.1 - time * 0.18));
-  float crispTop = smoothstep(0.50, 0.76, dir.y) * smoothstep(0.22, 0.66, 1.0 - abs(dir.x - 0.14));
+  float band1 = smoothstep(0.73, 0.81, sin(dir.y * 5.2 + dir.x * 2.4 + time * 0.25));
+  float band2 = smoothstep(0.81, 0.89, cos(dir.x * 4.5 - dir.y * 3.1 - time * 0.18));
+  float crispTop = smoothstep(0.56, 0.68, dir.y) * smoothstep(0.30, 0.56, 1.0 - abs(dir.x - 0.14));
 
-  col += vec3(0.95, 0.97, 1.0) * band1 * 0.95;
-  col += vec3(0.75, 0.82, 0.98) * band2 * 0.55;
-  col += vec3(1.0) * crispTop * 0.9;
+  col += vec3(0.95, 0.97, 1.0) * band1 * 1.0;
+  col += vec3(0.75, 0.82, 0.98) * band2 * 0.62;
+  col += vec3(1.0) * crispTop * 0.95;
 
   float violetRim = pow(max(0.0, dot(dir, normalize(vec3(-0.78, -0.42, 0.45)))), 3.2);
   col += vec3(0.48, 0.0, 1.0) * violetRim * 1.25;
@@ -46,8 +46,8 @@ vec3 sampleEnv(vec3 R, float time) {
   float limeRim = pow(max(0.0, dot(dir, normalize(vec3(0.84, 0.52, 0.28)))), 7.5);
   col += vec3(0.78, 1.0, 0.0) * limeRim * 1.1;
 
-  float horizon = exp(-abs(dir.y + 0.07 * sin(dir.x * 3.0 + time * 0.4)) * 15.0);
-  col += vec3(0.90, 0.94, 1.0) * horizon * 0.6;
+  float horizon = exp(-abs(dir.y + 0.07 * sin(dir.x * 3.0 + time * 0.4)) * 22.0);
+  col += vec3(0.90, 0.94, 1.0) * horizon * 0.72;
 
   return col;
 }
@@ -71,7 +71,7 @@ float mapBubbles(vec3 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3, vec3 c4, vec3 c5, f
 }
 
 vec3 calcNormal(vec3 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3, vec3 c4, vec3 c5, float r5) {
-  vec2 e = vec2(0.004, -0.004);
+  vec2 e = vec2(0.0018, -0.0018);
   return normalize(
     e.xyy * mapBubbles(p + e.xyy, c0, c1, c2, c3, c4, c5, r5) +
     e.yyx * mapBubbles(p + e.yyx, c0, c1, c2, c3, c4, c5, r5) +
@@ -113,14 +113,14 @@ void main() {
   float minT = tRay;
   bool hit = false;
 
-  for (int i = 0; i < 14; i++) {
+  for (int i = 0; i < 28; i++) {
     vec3 p = ro + rd * tRay;
     float d = mapBubbles(p, c0, c1, c2, c3, c4, c5, r5);
     if (d < minD) {
       minD = d;
       minT = tRay;
     }
-    if (d < 0.006) {
+    if (d < 0.002) {
       hit = true;
       break;
     }
@@ -128,7 +128,7 @@ void main() {
     tRay += d * 0.95;
   }
 
-  float aa = smoothstep(0.022, 0.004, minD);
+  float aa = smoothstep(0.0085, 0.0012, minD);
   if (aa < 0.005) {
     fragColor = vec4(0.0);
     return;
@@ -143,8 +143,8 @@ void main() {
 
   vec3 L1 = normalize(vec3(-0.38 + uMouse.x * 0.45, 0.78 + uMouse.y * 0.35, 0.85));
   vec3 L2 = normalize(vec3(0.72, -0.35, 0.55));
-  float spec1 = pow(max(dot(N, normalize(L1 + V)), 0.0), 58.0);
-  float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 32.0);
+  float spec1 = pow(max(dot(N, normalize(L1 + V)), 0.0), 90.0);
+  float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 48.0);
 
   vec3 bCol = env * vec3(0.95, 0.97, 1.0) * 1.06;
   bCol += vec3(1.0) * spec1 * 1.3;
@@ -180,13 +180,13 @@ vec3 sampleOwlEnv(vec3 R, float time) {
   vec3 dir = normalize(R);
   vec3 col = mix(vec3(0.012, 0.012, 0.026), vec3(0.042, 0.046, 0.082), smoothstep(-0.4, 0.85, dir.y));
 
-  float band1 = smoothstep(0.66, 0.88, sin(dir.y * 5.2 + dir.x * 2.4 + time * 0.25));
-  float band2 = smoothstep(0.76, 0.95, cos(dir.x * 4.5 - dir.y * 3.1 - time * 0.18));
-  float crispTop = smoothstep(0.50, 0.76, dir.y) * smoothstep(0.22, 0.66, 1.0 - abs(dir.x - 0.14));
+  float band1 = smoothstep(0.73, 0.81, sin(dir.y * 5.2 + dir.x * 2.4 + time * 0.25));
+  float band2 = smoothstep(0.81, 0.89, cos(dir.x * 4.5 - dir.y * 3.1 - time * 0.18));
+  float crispTop = smoothstep(0.56, 0.68, dir.y) * smoothstep(0.30, 0.56, 1.0 - abs(dir.x - 0.14));
 
-  col += vec3(0.95, 0.97, 1.0) * band1 * 0.95;
-  col += vec3(0.75, 0.82, 0.98) * band2 * 0.55;
-  col += vec3(1.0) * crispTop * 0.9;
+  col += vec3(0.95, 0.97, 1.0) * band1 * 1.0;
+  col += vec3(0.75, 0.82, 0.98) * band2 * 0.62;
+  col += vec3(1.0) * crispTop * 0.95;
 
   float violetRim = pow(max(0.0, dot(dir, normalize(vec3(-0.78, -0.42, 0.45)))), 3.2);
   col += vec3(0.48, 0.0, 1.0) * violetRim * 1.25;
@@ -194,8 +194,8 @@ vec3 sampleOwlEnv(vec3 R, float time) {
   float limeRim = pow(max(0.0, dot(dir, normalize(vec3(0.84, 0.52, 0.28)))), 7.5);
   col += vec3(0.78, 1.0, 0.0) * limeRim * 1.1;
 
-  float horizon = exp(-abs(dir.y + 0.07 * sin(dir.x * 3.0 + time * 0.4)) * 15.0);
-  col += vec3(0.90, 0.94, 1.0) * horizon * 0.6;
+  float horizon = exp(-abs(dir.y + 0.07 * sin(dir.x * 3.0 + time * 0.4)) * 22.0);
+  col += vec3(0.90, 0.94, 1.0) * horizon * 0.72;
 
   return col;
 }
@@ -207,8 +207,8 @@ vec3 shadeLiquidChrome(vec3 N, vec3 V, float time) {
 
   vec3 L1 = normalize(vec3(-0.38 + uMouse.x * 0.45, 0.78 + uMouse.y * 0.35, 0.85));
   vec3 L2 = normalize(vec3(0.72, -0.35, 0.55));
-  float spec1 = pow(max(dot(N, normalize(L1 + V)), 0.0), 58.0);
-  float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 32.0);
+  float spec1 = pow(max(dot(N, normalize(L1 + V)), 0.0), 90.0);
+  float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 48.0);
 
   vec3 outCol = env * vec3(0.95, 0.97, 1.0) * 1.06;
   outCol += vec3(1.0) * spec1 * 1.3;
@@ -415,9 +415,10 @@ export function HeroChromeCanvas() {
     const resize = () => {
       const cw = container.clientWidth || 1440
       const ch = container.clientHeight || 900
-      const scale = Math.min(0.40, 520 / cw)
-      orbCanvas.width = Math.max(180, Math.floor(cw * scale))
-      orbCanvas.height = Math.max(180, Math.floor(ch * scale))
+      const orbDpr = Math.min(window.devicePixelRatio || 1, 1.0)
+      const scale = Math.min(orbDpr, 1440 / cw)
+      orbCanvas.width = Math.max(320, Math.floor(cw * scale))
+      orbCanvas.height = Math.max(320, Math.floor(ch * scale))
 
       const dpr = Math.min(window.devicePixelRatio || 1, 1.2)
       const lw = logoCanvas.clientWidth || 440
