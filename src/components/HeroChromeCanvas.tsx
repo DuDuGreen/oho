@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChromeDock } from './ChromeDock'
+import { assetUrl } from '../lib/navigation'
 
 const VERT_SHADER = `#version 300 es
 in vec2 aPos;
@@ -395,7 +396,7 @@ export function HeroChromeCanvas() {
     const tex = glLogo.createTexture()
     let logoReady = 0
     const img = new Image()
-    img.src = '/oho-owl-bubble-map.png'
+    img.src = assetUrl('oho-owl-bubble-map.png')
     img.onload = () => {
       glLogo.activeTexture(glLogo.TEXTURE0)
       glLogo.bindTexture(glLogo.TEXTURE_2D, tex)
@@ -603,7 +604,7 @@ export function HeroChromeCanvas() {
           />
         ) : (
           <img
-            src="/oho-owl.png"
+            src={assetUrl('oho-owl.png')}
             alt="OHO Chrome Owl Logo"
             className="w-[min(70vw,360px)] h-auto"
           />

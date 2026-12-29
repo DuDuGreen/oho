@@ -1,5 +1,5 @@
 import { ArrowUp } from 'lucide-react'
-import { navigateTo, type RoutePath } from '../lib/navigation'
+import { assetUrl, navigateTo, withBase, type RoutePath } from '../lib/navigation'
 import { SOCIAL_LINKS } from '../lib/contact'
 
 const FOOTER_LINKS: { label: string; path: RoutePath }[] = [
@@ -13,7 +13,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl border-t border-white/10 pt-10">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-10">
           <a
-            href="/"
+            href={withBase('/')}
             onClick={(e) => {
               e.preventDefault()
               navigateTo('/')
@@ -21,7 +21,7 @@ export function Footer() {
             className="flex items-center gap-4"
           >
             <img
-              src="/oho-owl.png"
+              src={assetUrl('oho-owl.png')}
               alt="OHO Chrome Owl Logo"
               className="h-14 sm:h-16 w-auto drop-shadow-[0_0_24px_rgba(122,0,255,0.65)]"
             />
@@ -68,7 +68,7 @@ export function Footer() {
             {FOOTER_LINKS.map((link) => (
               <a
                 key={link.path}
-                href={link.path}
+                href={withBase(link.path)}
                 onClick={(e) => {
                   e.preventDefault()
                   navigateTo(link.path)

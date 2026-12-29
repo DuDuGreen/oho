@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { navigateTo } from '../lib/navigation'
+import { assetUrl, navigateTo, withBase } from '../lib/navigation'
 
 const PRINCIPLES = [
   {
@@ -37,7 +37,7 @@ export function AboutPage() {
     <section className="relative pt-14 sm:pt-20 pb-20 sm:pb-24 px-4 sm:px-6 overflow-x-clip">
       {/* Peeking Chrome Owl */}
       <img
-        src="/oho-owl.png"
+        src={assetUrl('oho-owl.png')}
         alt=""
         aria-hidden="true"
         className="hidden md:block pointer-events-none select-none absolute -right-20 lg:-right-20 xl:-right-16 top-10 lg:top-8 w-[340px] lg:w-[440px] xl:w-[480px] -rotate-[18deg] opacity-95 drop-shadow-[0_0_65px_rgba(122,0,255,0.42)] z-0"
@@ -90,7 +90,7 @@ export function AboutPage() {
         {/* Bottom Link */}
         <div className="border-t border-white/10 pt-10 flex flex-wrap items-center gap-4">
           <a
-            href="/contact"
+            href={withBase('/contact')}
             onClick={(e) => {
               e.preventDefault()
               navigateTo('/contact')

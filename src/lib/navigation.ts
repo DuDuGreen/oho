@@ -2,8 +2,22 @@ import { useEffect, useState } from 'react'
 
 export type RoutePath = '/' | '/about' | '/contact'
 
+const BASE_PREFIX = import.meta.env.BASE_URL.replace(/\/+$/, '')
+
+export function withBase(path: RoutePath): string {
+  return `${BASE_PREFIX}${path}`
+}
+
+export function assetUrl(file: string): string {
+  return `${import.meta.env.BASE_URL}${file.replace(/^\/+/, '')}`
+}
+
 export function normalizePath(pathname: string): RoutePath {
-  const cleaned = pathname.replace(/\/+$/, '') || '/'
+  let stripped = pathname
+  if (BASE_PREFIX && (stripped === BASE_PREFIX || stripped.startsWith(`${BASE_PREFIX}/`))) {
+    stripped = stripped.slice(BASE_PREFIX.length) || '/'
+  }
+  const cleaned = stripped.replace(/\/+$/, '') || '/'
   if (cleaned === '/about' || cleaned === '/contact') {
     return cleaned
   }
@@ -11,7 +25,7 @@ export function normalizePath(pathname: string): RoutePath {
 }
 
 export function navigateTo(path: RoutePath, hash?: string) {
-  const targetUrl = hash ? `${path}#${hash}` : path
+  const targetUrl = hash ? `${withBase(path)}#${hash}` : withBase(path)
   const currentPath = normalizePath(window.location.pathname)
 
   if (currentPath !== path) {

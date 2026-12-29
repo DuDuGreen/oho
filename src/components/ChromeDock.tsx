@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { navigateTo, type RoutePath, useRoute } from '../lib/navigation'
+import { assetUrl, navigateTo, withBase, type RoutePath, useRoute } from '../lib/navigation'
 
 interface MenuItem {
   id: string
@@ -55,7 +55,7 @@ export function ChromeDock() {
         >
           {/* Left: OHO Brand Capsule */}
           <a
-            href="/"
+            href={withBase('/')}
             onClick={(e) => {
               e.preventDefault()
               setMenuOpen(false)
@@ -66,7 +66,7 @@ export function ChromeDock() {
           >
             <div className="relative h-8 px-2 rounded-full chrome-pill flex items-center justify-center overflow-hidden shrink-0">
               <img
-                src="/oho-owl.png"
+                src={assetUrl('oho-owl.png')}
                 alt="OHO logo"
                 className="h-6 w-auto object-contain drop-shadow-[0_0_8px_rgba(122,0,255,0.7)] group-hover:scale-105 transition-transform"
               />
