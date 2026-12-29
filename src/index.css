@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --mbh-void: #07070b;
+    --mbh-surface: #0e1017;
+    --mbh-chrome: #dce2ee;
+    --mbh-violet: #7a00ff;
+    --mbh-lime: #c8ff00;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: #07070b;
+    color: #eef1f7;
+    font-family: "Space Grotesk", system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #07070b;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07070b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #7a00ff 0%, #3a3f52 50%, #c8ff00 100%);
+    border-radius: 999px;
+  }
+}
+
+.font-display {
+  font-family: "Syne", sans-serif;
+}
+
+.font-y2k {
+  font-family: "Unbounded", sans-serif;
+}
+
+.font-mono-hud {
+  font-family: "Space Mono", monospace;
+}
+
+/* Y2K Liquid Chrome Typography & Hardware Surfaces */
+.chrome-text {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #eef3ff 26%,
+    #9ca7bf 50%,
+    #747f99 54%,
+    #dce4f5 76%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chrome-text-lime {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e6ff8a 30%,
+    #c8ff00 54%,
+    #5f8200 62%,
+    #d6ff4d 88%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chrome-panel {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(28, 31, 44, 0.94) 0%,
+    rgba(13, 14, 21, 0.97) 55%,
+    rgba(22, 20, 36, 0.95) 100%
+  );
+  border: 1px solid rgba(220, 226, 238, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(122, 0, 255, 0.16),
+    0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+.chrome-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(176, 184, 204, 0.08) 48%,
+    rgba(40, 44, 60, 0.28) 52%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.chrome-bezel-btn {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #dce2ef 28%,
+    #8e97ad 50%,
+    #b7c1d6 76%,
+    #f5f7fc 100%
+  );
+  color: #07070b;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 2px rgba(20, 24, 38, 0.4),
+    0 0 24px rgba(122, 0, 255, 0.35);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.chrome-bezel-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 2px rgba(20, 24, 38, 0.4),
+    0 0 32px rgba(200, 255, 0, 0.45);
+}
+
+.lime-bezel-btn {
+  background: linear-gradient(
+    180deg,
+    #ebff99 0%,
+    #c8ff00 45%,
+    #95c700 55%,
+    #d8ff4d 100%
+  );
+  color: #07070b;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 2px rgba(35, 50, 0, 0.45),
+    0 0 26px rgba(200, 255, 0, 0.35);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.lime-bezel-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.95),
+    0 0 36px rgba(200, 255, 0, 0.65);
+}
+
+/* Y2K Micro Dot Grid Background */
+.y2k-grid-bg {
+  background-image:
+    radial-gradient(rgba(220, 226, 238, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(122, 0, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(122, 0, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+}
+
+/* Scanline overlay for CRT/Y2K decks */
+.y2k-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Liquid chrome shine sweep */
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-22deg);
+  }
+}
+
+.chrome-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    rgba(200, 255, 0, 0.12),
+    transparent
+  );
+  transform: translateX(-130%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.chrome-sweep:hover::after {
+  animation: shine-sweep 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hide OS cursor on desktop when custom Y2K cursor is active */
+.mbh-hide-native-cursor,
+.mbh-hide-native-cursor * {
+  cursor: none !important;
+}
