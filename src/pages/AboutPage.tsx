@@ -45,14 +45,27 @@ export function AboutPage() {
 
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Intro */}
-        <div className="max-w-3xl mb-14 sm:mb-16">
+        <div className="max-w-2xl mb-14 sm:mb-16">
           <h1 className="font-display text-[2.75rem] sm:text-[4.25rem] lg:text-[4.75rem] font-extrabold tracking-tight leading-[1.06] text-white">
             About <span className="chrome-text-lime">OHO</span>.
           </h1>
-          <p className="mt-6 text-base sm:text-xl text-[#C5CCD9] leading-relaxed">
-            OHO is a creative marketing studio built by a small team of creative people, who don't
-            believe in generic marketing and bare numbers.. We believe in results. So shall you.
-          </p>
+          <div className="mt-6 space-y-4 leading-relaxed">
+            <p className="text-base sm:text-xl text-[#E4E9F4] font-medium">
+              A small team with big ideas and an unhealthy obsession with making brands interesting.
+            </p>
+            <p className="text-sm sm:text-lg text-[#B8C1D4]">
+              We&apos;re a creative marketing studio bringing strategy, design, content and
+              technology together to build brands people notice, remember and talk about.
+            </p>
+            <p className="text-sm sm:text-lg text-[#B8C1D4]">
+              We ask questions, challenge the obvious and occasionally overthink the smallest
+              details. Because sometimes, that&apos;s where the best ideas hide.
+            </p>
+            <p className="pt-1 text-base sm:text-xl font-semibold text-white">
+              Good ideas make you think. Great ones make you go{' '}
+              <span className="text-[#C8FF00]">OHO</span>.
+            </p>
+          </div>
         </div>
 
         {/* How We Think */}
