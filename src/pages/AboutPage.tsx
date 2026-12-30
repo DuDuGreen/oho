@@ -16,22 +16,6 @@ const PRINCIPLES = [
   },
 ]
 
-const CAPABILITIES = [
-  'Branding',
-  'Digital Marketing',
-  'Performance Marketing',
-  'Content Creation',
-  'Video & Photography Production',
-  'Website Development',
-  'Search Engine Optimization',
-  'Influencer Marketing',
-  'Media Buying',
-  'Marketing Strategy',
-  'End-to-End Brand Solutions',
-  'Campaigns',
-  'Social Media',
-]
-
 export function AboutPage() {
   return (
     <section className="relative pt-14 sm:pt-20 pb-20 sm:pb-24 px-4 sm:px-6 overflow-x-clip">
@@ -69,7 +53,7 @@ export function AboutPage() {
         </div>
 
         {/* How We Think */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-16 sm:mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12 sm:mb-14">
           {PRINCIPLES.map((item) => (
             <article
               key={item.title}
@@ -81,23 +65,6 @@ export function AboutPage() {
               </p>
             </article>
           ))}
-        </div>
-
-        {/* Full Capabilities */}
-        <div className="border-t border-white/10 pt-10 mb-16">
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-6">
-            What we cover.
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {CAPABILITIES.map((cap) => (
-              <span
-                key={cap}
-                className="rounded-xl border border-white/12 bg-[#0B0D14] px-3.5 py-2 text-sm text-[#DCE2EE]"
-              >
-                {cap}
-              </span>
-            ))}
-          </div>
         </div>
 
         {/* Bottom Link */}
