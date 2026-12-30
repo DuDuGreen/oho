@@ -595,7 +595,7 @@ export function HeroChromeCanvas() {
       )}
 
       {/* Center Stage: Interactive 3D Liquid-Chrome OHO Owl Sculpture */}
-      <div className="relative z-10 flex-1 flex items-center justify-center px-3 sm:px-6 my-2 sm:my-4">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-6 my-2 sm:my-4">
         {webglOk ? (
           <canvas
             ref={logoCanvasRef}
@@ -610,6 +610,9 @@ export function HeroChromeCanvas() {
             className="w-[min(70vw,360px)] h-auto"
           />
         )}
+        <p className="-mt-3 sm:-mt-5 text-[11px] sm:text-sm font-medium tracking-[0.26em] text-white/90 uppercase text-center [text-shadow:0_2px_10px_rgba(0,0,0,0.95),0_0_24px_rgba(7,7,11,0.95)] pointer-events-none">
+          creative marketing agency
+        </p>
       </div>
 
       {/* Bottom Hero Statement */}

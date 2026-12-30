@@ -151,7 +151,7 @@ export function HomeContactSection() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="lime-bezel-btn rounded-xl px-6 py-3.5 text-sm font-bold tracking-tight whitespace-nowrap inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
+                  className="bg-[#C8FF00] hover:bg-[#D4FF33] text-[#07070B] rounded-xl px-6 py-3.5 text-sm font-bold tracking-tight whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
                 >
                   {status === 'submitting' ? (
                     <>

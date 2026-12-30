@@ -56,6 +56,28 @@
   color: #c8ff00;
 }
 
+@keyframes oho-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.oho-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: oho-marquee 22s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oho-marquee-track {
+    animation: none;
+  }
+}
+
 .chrome-panel {
   position: relative;
   background: linear-gradient(
