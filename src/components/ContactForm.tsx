@@ -272,7 +272,7 @@ export function ContactForm({ idPrefix = 'contact' }: ContactFormProps) {
             <span className="h-10 w-10 rounded-full bg-[#C8FF00]/15 border border-[#C8FF00]/50 flex items-center justify-center text-[#C8FF00] shrink-0">
               <Check className="h-5 w-5" />
             </span>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-white">Message sent.</h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white">Message sent.</h2>
           </div>
 
           <p className="text-sm sm:text-base text-[#AEB7CA] leading-relaxed">

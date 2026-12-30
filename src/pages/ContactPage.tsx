@@ -22,7 +22,7 @@ export function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left: Direct Details */}
           <div className="lg:col-span-5">
-            <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
+            <h1 className="font-display text-[2.75rem] sm:text-[4.25rem] lg:text-[4.75rem] font-extrabold tracking-tight leading-[1.06] text-white">
               Let&apos;s <span className="chrome-text-lime">talk.</span>
             </h1>
             <p className="mt-5 text-sm sm:text-base text-[#AEB7CA] leading-relaxed max-w-md">

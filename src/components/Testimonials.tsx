@@ -38,7 +38,7 @@ export function Testimonials() {
     <section id="testimonials" className="relative pt-10 pb-16 sm:pt-14 sm:pb-20 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 sm:mb-10">
-          <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-white">
+          <h2 className="font-display text-[2.15rem] sm:text-[3.4rem] lg:text-[3.75rem] font-extrabold tracking-tight leading-[1.08] text-white">
             Words from brands{' '}
             <span className="chrome-text-lime">we&apos;ve built with.</span>
           </h2>

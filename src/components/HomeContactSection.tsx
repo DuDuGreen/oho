@@ -90,7 +90,7 @@ export function HomeContactSection() {
               'radial-gradient(ellipse 90% 100% at 50% 0%, #5B21B6 0%, #2B0F57 60%, #16092B 100%)',
           }}
         >
-          <h2 className="font-display text-2xl sm:text-[1.9rem] lg:text-[2.25rem] font-extrabold tracking-tight leading-[1.18] text-white">
+          <h2 className="font-display text-[1.65rem] sm:text-[2.1rem] lg:text-[2.55rem] font-extrabold tracking-tight leading-[1.15] text-white">
             Ready to become our next{' '}
             <span className="chrome-text-lime whitespace-nowrap">success story?</span>
           </h2>
@@ -205,7 +205,7 @@ export function HomeContactSection() {
                 <span className="h-9 w-9 rounded-full bg-[#C8FF00]/20 border border-[#C8FF00]/60 flex items-center justify-center text-[#C8FF00]">
                   <Check className="h-4 w-4" />
                 </span>
-                <span className="font-display text-xl sm:text-2xl font-bold tracking-tight">
+                <span className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
                   Request received, {name}.
                 </span>
               </div>
