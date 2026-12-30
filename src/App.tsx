@@ -4,6 +4,7 @@ import { HeroChromeCanvas } from './components/HeroChromeCanvas'
 import { ManifestoTapeLab } from './components/ManifestoTapeLab'
 import { WhatWeDo } from './components/WhatWeDo'
 import { Testimonials } from './components/Testimonials'
+import { WhoWeAreTeaser } from './components/WhoWeAreTeaser'
 import { HomeContactSection } from './components/HomeContactSection'
 import { Footer } from './components/Footer'
 import { AboutPage } from './pages/AboutPage'
@@ -60,6 +61,7 @@ export function App() {
         </div>
         <WhatWeDo />
         <Testimonials />
+        <WhoWeAreTeaser />
         <HomeContactSection />
         <Footer />
       </main>

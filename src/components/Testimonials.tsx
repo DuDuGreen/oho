@@ -4,7 +4,7 @@ interface Testimonial {
   id: string
   quote: string
   author: string
-  role: string
+  role?: string
   company: string
 }
 
@@ -12,7 +12,7 @@ const TESTIMONIALS: Testimonial[] = [
   {
     id: 'bull-and-bar',
     quote:
-      '"testiomony testiomony testiomony testiomony testiomony testiomony testiomony testiomony."',
+      '"Built our website from scratch and actually got our vibe right. Fast, easy to talk to, and zero unnecessary back and forth."',
     author: 'AMEEN NIZAM',
     role: 'Co-founder',
     company: 'BULL AND BAR',
@@ -20,7 +20,7 @@ const TESTIMONIALS: Testimonial[] = [
   {
     id: 'reincarnation',
     quote:
-      '"testiomony testiomony testiomony testiomony testiomony testiomony testiomony testiomony."',
+      '"Clean design, loads fast, and actually feels like our brand instead of a recycled template. Smooth team to work with."',
     author: 'SHAHAS',
     role: 'Founder',
     company: 'Reincarnation',
@@ -28,10 +28,9 @@ const TESTIMONIALS: Testimonial[] = [
   {
     id: 'veesol',
     quote:
-      '"RANDOM BS RANDOM BS RANDOM BS RANDOM BS RANDOM BS BUZZWORD BUZZZWORD"',
-    author: 'NAMELESS NGR',
-    role: 'Founder',
-    company: 'VEESOL',
+      '"Helped shape our whole brand direction, with visuals, voice, and consistency across everything. Finally feels like a real brand."',
+    author: 'VEESOL',
+    company: 'Brand Building',
   },
 ]
 
@@ -55,7 +54,7 @@ function TestimonialCard({
           {item.author}
         </div>
         <div className="font-mono-hud text-[10px] sm:text-[11px] text-[#07070B]/70 mt-0.5">
-          {item.role}, {item.company}
+          {item.role ? `${item.role}, ${item.company}` : item.company}
         </div>
       </div>
     </article>
