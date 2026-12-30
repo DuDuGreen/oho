@@ -46,7 +46,7 @@ export function AboutPage() {
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Intro */}
         <div className="max-w-3xl mb-14 sm:mb-16">
-          <h1 className="font-display text-5xl sm:text-7xl lg:text-[5rem] font-normal tracking-[0.03em] leading-[1.0] text-white">
+          <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
             About <span className="chrome-text-lime">OHO</span>.
           </h1>
           <p className="mt-6 text-base sm:text-xl text-[#C5CCD9] leading-relaxed">
@@ -62,7 +62,7 @@ export function AboutPage() {
               key={item.title}
               className="rounded-2xl bg-[#0B0D14] border border-white/12 p-6 sm:p-7"
             >
-              <h2 className="font-display text-[1.9rem] font-normal tracking-[0.03em] leading-none text-white">{item.title}</h2>
+              <h2 className="font-display text-xl font-bold tracking-tight leading-snug text-white">{item.title}</h2>
               <p className="mt-3 text-sm sm:text-[15px] text-[#AEB7CA] leading-relaxed">
                 {item.body}
               </p>
@@ -72,7 +72,7 @@ export function AboutPage() {
 
         {/* Full Capabilities */}
         <div className="border-t border-white/10 pt-10 mb-16">
-          <h2 className="font-display text-3xl sm:text-[2.6rem] font-normal tracking-[0.03em] leading-none text-white mb-6">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-6">
             What we cover.
           </h2>
           <div className="flex flex-wrap gap-2">

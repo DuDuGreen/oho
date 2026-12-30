@@ -614,7 +614,7 @@ export function HeroChromeCanvas() {
 
       {/* Bottom Hero Statement */}
       <div className="relative z-20 mx-auto w-full max-w-5xl px-4 sm:px-6 pb-2 sm:pb-4 text-center pointer-events-none">
-        <h1 className="font-display text-[2.3rem] sm:text-6xl lg:text-[4.25rem] font-normal tracking-[0.03em] leading-[1.02] text-white">
+        <h1 className="font-display text-[1.6rem] sm:text-4xl lg:text-[2.95rem] font-extrabold tracking-tight leading-[1.15] text-white">
           <span className="block">Do you have a brand?</span>
           <span className="block chrome-text">Coz We got ideas..</span>
         </h1>

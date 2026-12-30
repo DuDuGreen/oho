@@ -36,9 +36,7 @@
 }
 
 .font-display {
-  font-family: "Bebas Neue", sans-serif;
-  font-weight: 400;
-  letter-spacing: 0.03em;
+  font-family: "Poppins", sans-serif;
 }
 
 .font-y2k {
@@ -51,33 +49,11 @@
 
 /* Y2K Liquid Chrome Typography & Hardware Surfaces */
 .chrome-text {
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #eef3ff 26%,
-    #9ca7bf 50%,
-    #747f99 54%,
-    #dce4f5 76%,
-    #ffffff 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #a9b3c9;
 }
 
 .chrome-text-lime {
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #e6ff8a 30%,
-    #c8ff00 54%,
-    #5f8200 62%,
-    #d6ff4d 88%,
-    #ffffff 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #c8ff00;
 }
 
 .chrome-panel {

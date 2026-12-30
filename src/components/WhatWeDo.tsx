@@ -27,7 +27,7 @@ export function WhatWeDo() {
       <div className="mx-auto max-w-6xl">
         {/* Clean Editorial Header */}
         <div className="mb-6">
-          <h2 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-normal tracking-[0.03em] leading-[1.02] text-white">
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-white">
             What we do{' '}
             <span className="chrome-text">under one roof.</span>
           </h2>
